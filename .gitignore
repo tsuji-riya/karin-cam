@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+
+# アバターは再配布禁止。distにもコピーされるので、どちらもコミットしない
+dist/
+assets/
+*.vrm
+*.fbx
+*.unitypackage

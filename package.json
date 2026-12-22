@@ -1,0 +1,18 @@
+{
+  "name": "karin-cam",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "mkdir -p assets && curl -fL --remove-on-error -o assets/face_landmarker.task https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task && curl -fL --remove-on-error -o assets/hand_landmarker.task https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task && curl -fL --remove-on-error -o assets/sample.vrm https://raw.githubusercontent.com/pixiv/three-vrm/v3.7.0/packages/three-vrm/examples/models/VRM1_Constraint_Twist_Sample.vrm",
+    "test": "node --test",
+    "build": "rm -rf dist && mkdir -p dist/wasm && cp manifest.json src/inject.js src/bridge.js src/avatar.html src/popup.html assets/*.task dist/ && cp node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_internal.* dist/wasm/ && (cp assets/karin.vrm dist/avatar.vrm 2>/dev/null || cp assets/sample.vrm dist/avatar.vrm) && esbuild src/avatar.js src/detector.js --bundle --minify --format=iife --outdir=dist && esbuild src/popup.js --bundle --minify --format=esm --outdir=dist"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^1.5.0",
+    "@pixiv/three-vrm": "^3.7.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

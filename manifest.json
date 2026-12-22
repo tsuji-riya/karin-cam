@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Karin Cam",
+  "version": "0.1.0",
+  "description": "MeetとChrome版Slackのカメラ映像をアバターに差し替える",
+  "minimum_chrome_version": "119",
+  "permissions": ["storage"],
+  "action": { "default_popup": "popup.html", "default_title": "Karin Cam: 背景を選ぶ" },
+  "content_scripts": [
+    {
+      "matches": ["https://meet.google.com/*", "https://app.slack.com/*"],
+      "js": ["bridge.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true
+    },
+    {
+      "matches": ["https://meet.google.com/*", "https://app.slack.com/*"],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true,
+      "world": "MAIN"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["avatar.html"],
+      "matches": ["https://meet.google.com/*", "https://app.slack.com/*"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; connect-src 'self' blob: data:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'"
+  }
+}

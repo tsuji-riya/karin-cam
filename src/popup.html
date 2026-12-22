@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>Karin Cam</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { width: 336px; margin: 12px; font: 13px system-ui, sans-serif; }
+  fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; border: 0; }
+  legend { margin-bottom: 8px; padding: 0; font-weight: 600; }
+  label { display: block; cursor: pointer; text-align: center; }
+  input { position: absolute; opacity: 0; }
+  canvas { display: block; width: 100%; box-sizing: border-box; border: 3px solid transparent; border-radius: 9px; margin-bottom: 3px; }
+  input:checked + canvas { border-color: #d6336c; }
+  input:focus-visible + canvas { outline: 2px solid Highlight; outline-offset: 1px; }
+</style>
+<fieldset><legend>背景</legend></fieldset>
+<script type="module" src="popup.js"></script>
+</html>
